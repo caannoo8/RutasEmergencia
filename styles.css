@@ -1,0 +1,290 @@
+/* Diseño Base y Variables */
+:root {
+    --bg-dark: #121212;
+    --panel-bg: rgba(24, 24, 27, 0.85);
+    --text-main: #e4e4e7;
+    --text-muted: #a1a1aa;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-blue: #3b82f6;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(16px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-dark);
+    overflow: hidden;
+}
+
+/* Contenedor del Mapa */
+#map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* Panel de Control (Dashboard) */
+.dashboard {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 380px;
+    max-height: calc(100vh - 40px);
+    background: var(--panel-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    z-index: 1000;
+    padding: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Scrollbar personalizado */
+.dashboard::-webkit-scrollbar {
+    width: 6px;
+}
+.dashboard::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-amber);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Secciones del Panel */
+.control-group {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.control-group h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Inputs de Ruta */
+.route-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+}
+
+.input-row:focus-within {
+    border-color: var(--accent-blue);
+}
+
+.input-row span {
+    width: 24px;
+    font-size: 0.9rem;
+}
+
+.icon-start { color: #10b981; }
+.icon-end { color: #3b82f6; }
+
+.input-row input {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+/* Botones */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-danger {
+    background: var(--accent-red);
+    color: white;
+    margin-bottom: 16px;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+.btn-danger:hover {
+    background: #dc2626;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+}
+.btn-danger.active {
+    background: #b91c1c;
+    border: 2px solid white;
+    animation: pulse 1.5s infinite;
+}
+
+/* Animaciones */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Zona de Peligro */
+.danger-zone .instruction {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.buffer-control label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+#buffer-val {
+    font-weight: bold;
+    color: var(--accent-amber);
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--accent-amber);
+}
+
+/* Estadísticas y Resultados */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px 12px;
+    border-radius: 8px;
+    text-align: center;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+.stat-box:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.stat-box:first-child { border-top-color: var(--accent-amber); }
+.stat-box:last-child { border-top-color: var(--accent-blue); }
+
+.stat-box i {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.stat-box h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.8rem;
+    color: white;
+}
+.stat-box p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.details-box h4 {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+#school-details-list {
+    list-style: none;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+}
+
+#school-details-list::-webkit-scrollbar { width: 4px; }
+#school-details-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 4px; }
+
+#school-details-list li {
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    border-left: 3px solid var(--accent-blue);
+    margin-bottom: 6px;
+    border-radius: 0 4px 4px 0;
+}
+#school-details-list li strong {
+    display: block;
+    color: white;
+}
+#school-details-list li.empty-msg {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    text-align: center;
+    font-style: italic;
+}
+
+/* Esconder instrucciones de Leaflet Routing Machine por defecto (ensucian la UI) */
+.leaflet-routing-container {
+    background-color: var(--panel-bg) !important;
+    color: var(--text-main) !important;
+    display: none; /* Lo ocultamos porque tenemos nuestro propio panel */
+}
